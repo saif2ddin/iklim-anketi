@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İklim ve çevre duyarlılık anketi</title>
+<meta name="claude:search" content="Ulaşım, enerji, su, tüketim ve atık alışkanlıkları üzerinden iklim ve çevre duyarlılığını ölçen 15 soruluk, 5 bölümlük bir anket. Katılımcı her soruda A, B veya C seçeneğini işaretler; sonunda 100 üzerinden iklim uyumu puanı, düzeyi ve bölüm bölüm puanlarını görür. Yeşil tepeler, güneş, rüzgâr türbini, bisiklet ve otobüs çizimli, soru soru ilerleyen bir anket sayfası.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1611);--ink:light-dark(#11261b,#e6f2ea);--mut:light-dark(#4b6356,#9db6a8);--deep:light-dark(#0f5132,#0e2a1d);--green:light-dark(#17803f,#3dbb72);--sun:#ffb81c;--warn:light-dark(#c2410c,#fb8b3c);--card:light-dark(#f2f8f4,#12241a);--line:light-dark(#d5e5da,#22402f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.08;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep);color:#fff;min-height:100vh;min-height:100dvh;display:grid;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center;padding-block:40px;width:100%}
+.hero h1{font-size:clamp(34px,5.2vw,52px)}
+.hero p{color:#d3eedd;max-width:44ch;margin:16px 0 26px}
+.go{background:var(--sun);color:#1b1300;border:0;border-radius:999px;padding:14px 30px;font-weight:800;font-size:18px;min-height:54px}
+.go:hover{filter:brightness(1.06)}
+.meta{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:20px;font-size:15px;color:#bfe3cc}
+.note{font-size:13px;color:#9fcfb1;margin:18px 0 0}
+.art{width:100%;height:auto;display:block;border-radius:24px}
+.sky{fill:light-dark(#cdeaf8,#173a55)}
+.cloud{fill:#fff;opacity:light-dark(.95,.35)}
+.far{fill:light-dark(#8fd19e,#2b6a43)}
+.mid{fill:light-dark(#4cae69,#1f5a37)}
+.crown{fill:light-dark(#1f7a44,#14472b)}
+.trunk{fill:#6b4b2a}
+.road{fill:light-dark(#5b6b63,#28322d)}
+.blades{transform-origin:196px 150px;animation:spin 7s linear infinite}
+.blades2{transform-origin:112px 178px;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:780px){.hero{min-height:auto}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:24px 36px}.art{order:-1}}
+</style>
+<header class="hero" id="start">
+ <div class="wrap">
+  <div>
+   <h1>İklim ve çevre duyarlılık anketi</h1>
+   <p>Ulaşım, enerji, su, tüketim ve atık alışkanlıklarınızla ilgili sorular. Her soruda size en uygun seçeneği işaretleyin; sonunda 100 üzerinden iklim uyumu puanınızı ve bölüm bölüm sonuçlarınızı görün.</p>
+   <button class="go" id="basla">Ankete başla</button>
+   <div class="meta"><span id="adet">15 soru</span><span id="bolum">5 bölüm</span><span>Yaklaşık 4 dakika</span><span>Kayıt gerekmez</span></div>
+  </div>
+  <svg class="art" viewBox="0 0 600 400" role="img" aria-label="Güneşli yeşil tepeler, rüzgâr türbinleri, ağaçlar, yolda bir bisiklet ve bir otobüs">
+   <rect class="sky" width="600" height="400"/>
+   <circle cx="470" cy="92" r="66" fill="#ffb81c" opacity=".25"/>
+   <circle cx="470" cy="92" r="44" fill="#ffb81c"/>
+   <g class="cloud"><ellipse cx="150" cy="78" rx="46" ry="18"/><ellipse cx="182" cy="66" rx="30" ry="20"/><ellipse cx="330" cy="120" rx="38" ry="14"/><ellipse cx="354" cy="110" rx="24" ry="16"/></g>
+   <path class="far" d="M0 250 Q150 165 300 225 T600 205 V400 H0Z"/>
+   <g stroke="#fff" stroke-linecap="round">
+    <line x1="196" y1="150" x2="196" y2="262" stroke-width="6"/>
+    <g class="blades" stroke-width="5"><line x1="196" y1="150" x2="196" y2="92"/><line x1="196" y1="150" x2="246" y2="179"/><line x1="196" y1="150" x2="146" y2="179"/></g>
+    <line x1="112" y1="178" x2="112" y2="252" stroke-width="4"/>
+    <g class="blades2" stroke-width="4"><line x1="112" y1="178" x2="112" y2="138"/><line x1="112" y1="178" x2="147" y2="198"/><line x1="112" y1="178" x2="77" y2="198"/></g>
+   </g>
+   <circle cx="196" cy="150" r="7" fill="#fff"/><circle cx="112" cy="178" r="5" fill="#fff"/>
+   <path class="mid" d="M0 300 Q120 240 270 282 T600 262 V400 H0Z"/>
+   <g><rect class="trunk" x="426" y="250" width="8" height="30"/><circle class="crown" cx="430" cy="240" r="22"/>
+      <rect class="trunk" x="478" y="238" width="8" height="34"/><circle class="crown" cx="482" cy="226" r="27"/>
+      <rect class="trunk" x="530" y="246" width="8" height="28"/><circle class="crown" cx="534" cy="236" r="20"/>
+      <rect class="trunk" x="306" y="262" width="7" height="24"/><circle class="crown" cx="309" cy="254" r="17"/></g>
+   <rect class="road" y="318" width="600" height="82"/>
+   <line x1="0" y1="362" x2="600" y2="362" stroke="#fff" stroke-width="4" stroke-dasharray="22 16" opacity=".8"/>
+   <g fill="none" stroke="#ffb81c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="92" cy="350" r="22"/><circle cx="170" cy="350" r="22"/>
+    <path d="M92 350 L124 350 L114 314 Z M114 314 L156 314 L124 350 M156 314 L170 350 M156 314 L160 302 L172 300 M106 309 L124 309"/>
+   </g>
+   <g><rect x="318" y="296" width="168" height="54" rx="12" fill="#2a78bd"/>
+      <rect x="318" y="296" width="168" height="10" rx="5" fill="#1d5d96"/>
+      <g fill="#e6f5ff"><rect x="330" y="310" width="26" height="18" rx="3"/><rect x="364" y="310" width="26" height="18" rx="3"/><rect x="398" y="310" width="26" height="18" rx="3"/><rect x="432" y="310" width="26" height="18" rx="3"/><rect x="466" y="310" width="14" height="28" rx="3"/></g>
+      <circle cx="352" cy="352" r="12" fill="#1b1b1b" stroke="#d9d9d9" stroke-width="4"/><circle cx="450" cy="352" r="12" fill="#1b1b1b" stroke="#d9d9d9" stroke-width="4"/></g>
+  </svg>
+ </div>
+</header>
+
+<style>
+.bar{background:var(--deep);color:#fff}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;padding-block:14px;flex-wrap:wrap}
+.bar b{font-size:17px}
+.track{height:8px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;flex:1 1 180px;max-width:360px}
+.fill{height:100%;width:0;background:var(--sun);border-radius:99px;transition:width .3s}
+.qwrap{max-width:760px;margin:0 auto;padding:36px 20px 64px}
+.sec{display:inline-block;background:light-dark(#e2f4e8,#173825);color:var(--green);font-weight:700;font-size:14px;border-radius:999px;padding:5px 12px;margin-bottom:12px}
+.count{color:var(--mut);font-weight:600;font-size:15px}
+.qtext{font-size:clamp(23px,3.4vw,31px);line-height:1.2;margin:8px 0 28px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:start;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:14px 18px;min-height:66px;font-size:18px;line-height:1.35;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--green)}
+.opt .l{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:var(--bg);border:2px solid var(--line)}
+.opt.on{border-color:var(--green);background:light-dark(#e2f4e8,#173825)}
+.opt.on .l{background:var(--green);border-color:var(--green);color:#fff}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.ghost{background:none;border:2px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 20px;min-height:48px;font-weight:600}
+.ghost:hover:not(:disabled){border-color:var(--green)}
+.next{background:var(--green);color:light-dark(#fff,#06150d);border:0;border-radius:999px;padding:10px 26px;min-height:48px;font-weight:800}
+.ghost:disabled,.next:disabled{opacity:.4;cursor:default}
+.hint{color:var(--mut);font-size:14px;margin:22px 0 0}
+</style>
+<section id="quiz" hidden>
+ <div class="bar"><div class="wrap"><b>İklim ve çevre duyarlılık anketi</b><div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div></div></div>
+ <div class="qwrap">
+  <div class="sec" id="sec"></div>
+  <div class="count" id="count">Soru 1 / 15</div>
+  <h2 class="qtext" id="qtext" tabindex="-1"></h2>
+  <div class="opts" id="opts" role="group" aria-labelledby="qtext"></div>
+  <div class="nav"><button class="ghost" id="geri">← Önceki</button><button class="next" id="ileri">Sonraki →</button></div>
+  <p class="hint">Klavyeden A, B veya C tuşlarıyla da seçebilirsiniz.</p>
+ </div>
+</section>
+
+<style>
+.res{max-width:860px;margin:0 auto;padding:44px 20px 64px;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:32px 40px;align-items:center}
+.ring{width:100%;max-width:220px;aspect-ratio:1;position:relative;justify-self:center}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .bg{fill:none;stroke:var(--line);stroke-width:12}
+.ring .fg{fill:none;stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset 1.1s ease}
+.num{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.num b{font-size:60px;line-height:1;font-weight:800}
+.num span{color:var(--mut);font-size:15px}
+.res h2{font-size:clamp(26px,3.6vw,38px)}
+.chip{display:inline-block;font-weight:800;font-size:14px;border-radius:999px;padding:5px 12px;margin-bottom:14px}
+.msg{font-size:18px;margin:16px 0 0}
+.res .count{margin:12px 0 0}
+.dist{grid-column:1/-1;background:var(--card);border-radius:20px;padding:22px}
+.dist h3{margin:0 0 14px;font-size:17px}
+#dist{display:grid;gap:14px}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) 2.5em;gap:6px 12px;align-items:center;font-size:15px}
+.drow span{grid-column:1/-1;font-weight:600}
+.dtrack{height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.dfill{height:100%;border-radius:99px;transition:width .8s ease}
+.drow b{text-align:end}
+.acts{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+@media(max-width:640px){.res{grid-template-columns:minmax(0,1fr);text-align:center;padding-top:32px}.dist{text-align:start}.acts{justify-content:center}}
+</style>
+<section id="result" hidden>
+ <div class="bar"><div class="wrap"><b>İklim ve çevre duyarlılık anketi</b><span>Sonucunuz</span></div></div>
+ <div class="res">
+  <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="arc" cx="60" cy="60" r="52"/></svg><div class="num"><b id="puan">0</b><span>/ 100 puan</span></div></div>
+  <div><span class="chip" id="bant"></span><h2 id="baslik"></h2><p class="msg" id="mesaj"></p><p class="count" id="ozet"></p></div>
+  <div class="dist"><h3>Bölümlere göre puanınız</h3><div id="dist"></div></div>
+  <div class="acts"><button class="next" id="tekrar">Anketi tekrar çöz</button><button class="ghost" id="kopya">Sonucu kopyala</button><span class="count" id="kdurum" role="status"></span></div>
+ </div>
+</section>
+
+<script>
+{
+// Sorular: A her zaman en çevre dostu seçenek (100 puan), B kısmen (50), C en az çevre dostu (0).
+const BOLUMLER = [
+  {ad:"Ulaşım ve Sera Gazı Emisyonu", sorular:[
+    {q:"Haftalık rutin ulaşımınızda özel motorlu araç kullanım sıklığınız nedir?",
+     a:"Haftada 1 günden az veya hiç; ağırlıklı yürüyüş, bisiklet veya toplu taşıma kullanırım",
+     b:"Haftada 2–4 gün özel araç kullanır, diğer günlerde toplu taşıma/yürüyüş tercih ederim",
+     c:"Haftanın 5 günü veya daha fazlasında özel araç kullanırım"},
+    {q:"Şehirler arası seyahatlerde düşük emisyonlu seçenekleri ne sıklıkla değerlendirirsiniz?",
+     a:"Otobüs veya tren gibi toplu ulaşımı önceliklendiririm",
+     b:"Mesafe ve süreye göre toplu taşıma ile bireysel araç/uçak arasında değişir",
+     c:"Çoğu zaman özel araç veya uçakla seyahat ederim"}
+  ]},
+  {ad:"Enerji Verimliliği ve Bina Uyumluluğu", sorular:[
+    {q:"Kullanılmayan aydınlatma ve elektronik cihazların enerji tüketimini nasıl yönetirsiniz?",
+     a:"Odadan çıkarken ışıkları kapatır; TV, bilgisayar ve şarj adaptörü gibi bekleme yüklerini keserim",
+     b:"Işıkları kapatırım ancak prizdeki bekleme modundaki cihazları çoğu zaman bırakırım",
+     c:"Aydınlatma ve elektronik cihazların kapanma durumunu düzenli takip etmem"},
+    {q:"Isıtma ve soğutma sistemlerini enerji verimliliği esaslarına göre kullanır mısınız?",
+     a:"İç ortam sıcaklığını mevsimine uygun sabit seviyede tutar, ısı kayıplarını önlemeye dikkat ederim",
+     b:"Zaman zaman aşırı ısıtma/soğutma yapar, ardından pencere açarak dengelemeye çalışırım",
+     c:"Isıtma veya soğutma cihazlarını dış ortam koşullarından bağımsız olarak yüksek/düşük uçlarda çalıştırırım"},
+    {q:"Yeni beyaz eşya veya elektronik ürün alırken enerji verimliliği sınıfını dikkate alır mısınız?",
+     a:"Yüksek enerji verimlilik sınıfına sahip modelleri önceliklendiririm",
+     b:"Bütçe ve stok durumuna göre bakarım, belirleyici tek kriter olmaz",
+     c:"Enerji sınıfını kontrol etmem"}
+  ]},
+  {ad:"Su Kaynaklarının Korunması ve İklim Direnci", sorular:[
+    {q:"Günlük kişisel temizlik ve ev içi su kullanımında tasarruf önlemleri uygular mısınız?",
+     a:"Diş fırçalama, tıraş ve el yıkama sırasında suyu kapalı tutar; akış hızını düşüren aparat/başlık kullanırım",
+     b:"Genelde dikkat ederim ancak yoğun günlerde suyun açık kaldığı olur",
+     c:"Su tüketimini azaltmaya yönelik özel bir alışkanlığım yoktur"},
+    {q:"Balkon, bahçe veya dış alan sulamalarında iklim koşullarına göre hareket eder misiniz?",
+     a:"Buharlaşmanın düşük olduğu saatlerde sulama yapar, su tutucu veya damlama yöntemlerini tercih ederim",
+     b:"Gün içinde uygun bulduğum saatte standart şekilde sularım",
+     c:"Dış alan sulamam yok veya saat/miktar gözetmeden yaparım"}
+  ]},
+  {ad:"Tüketim, Gıda ve Döngüsel Ekonomi", sorular:[
+    {q:"Satın alma kararlarınızda ürün ömrü ve ambalaj yoğunluğu ne ölçüde belirleyicidir?",
+     a:"Uzun ömürlü, kolay bozulmayan ve fazla ambalaj içermeyen ürünleri tercih ederim",
+     b:"Bazı ürünlerde dikkat ederim ancak fiyat ve anlık erişilebilirlik önceliklidir",
+     c:"Ürün ömrü veya ambalaj miktarı satın alma kararımı etkilemez"},
+    {q:"Arızalanan veya işlevini yitiren eşyalarda onarım ve ikinci el seçeneklerini kullanır mısınız?",
+     a:"Önce tamir, yedek parça, ikinci el veya bağış/takas yollarını değerlendiririm",
+     b:"Yalnızca düşük maliyetli tamirleri yaptırır, diğerlerinde yenisini alırım",
+     c:"Doğrudan yeni ürün almayı tercih ederim"},
+    {q:"Ev içi gıda kaybı ve israfını önlemek için planlı alışveriş yapar mısınız?",
+     a:"Haftalık/günlük ihtiyaç listesi hazırlar, son tüketim tarihlerini izler ve artan gıdaları değerlendiririm",
+     b:"Zaman zaman plan dışı alım yapar, kalan veya bozulan gıdalar olur",
+     c:"Planlı alışveriş yapmam, tüketilmeyen gıdaların atılması sık yaşanır"}
+  ]},
+  {ad:"Atık Yönetimi, Mevzuat ve İklim Okuryazarlığı", sorular:[
+    {q:"Evsel atıkları kaynağında ayrıştırma uygulamasına ne kadar düzenli uyarsınız?",
+     a:"Ambalaj (kağıt, plastik, metal, cam), bitkisel atık yağ ve evsel atıkları ayrı toplar, ilgili noktalara bırakırım",
+     b:"İmkan buldukça ayrıştırırım ama her zaman aynı düzeni sürdüremem",
+     c:"Atıkları ayrıştırmadan tek torbada toplarım"},
+    {q:"Tek kullanımlık ambalaj ve plastik tüketimini azaltacak alternatifler taşır mısınız?",
+     a:"Çantamda bez torba, matara veya termos bulundurur; tek kullanımlık ürünlerden kaçınırım",
+     b:"Yanımda varsa kullanırım, yoksa tek kullanımlık ürünleri tercih ederim",
+     c:"Tek kullanımlık poşet, bardak ve kapları düzenli kullanırım"},
+    {q:"İklim Kanunu ve “net sıfır emisyon” hedefinin temel mekanizmalarını ne düzeyde bilirsiniz?",
+     a:"Net sıfır hedefi, emisyon azaltımı, uyum planları ve piyasa mekanizmalarının işleyişini bilirim",
+     b:"Kavramları duydum, genel çerçevesini biliyorum ama teknik ayrıntılarını bilmiyorum",
+     c:"Bu düzenleme ve kavramlar hakkında bilgi sahibi değilim"},
+    {q:"Emisyon Ticaret Sistemi (ETS), karbon fiyatlandırması ve yeşil dönüşüm kavramlarını nasıl değerlendirirsiniz?",
+     a:"Sektörel emisyonları sınırlandıran ve düşük karbonlu yatırımları yönlendiren politika araçları olarak görürüm",
+     b:"Çevre politikalarıyla ilgili terimler olduğunu bilirim ancak işleyişini net tanımlayamam",
+     c:"Bu kavramlarla ilgili bilgim yok"},
+    {q:"Yerel veya kurumsal düzeyde yürütülen iklim ve çevre çalışmalarına katılım durumunuz nedir?",
+     a:"Okul, kurum, belediye veya sivil inisiyatiflerin iklim/çevre süreçlerine aktif katkı sunarım",
+     b:"Kurumsal duyuru veya çağrı olduğunda katılım sağlarım",
+     c:"Bu tür çalışmalara katılmam"}
+  ]}
+];
+const SORULAR = BOLUMLER.flatMap((bl, bi) => bl.sorular.map(s => ({...s, bol: bi})));
+
+// Derecelendirme: A=100, B=50, C=0 puan; toplam puan tüm cevapların ortalamasıdır.
+const BANTLAR = [
+  {min:67, aralik:"67–100 puan", ad:"Yüksek İklim Uyumu", renk:"var(--green)", yazi:"light-dark(#fff,#06150d)",
+   baslik:"Harika! İklim ve çevreye karşı duyarlısın.",
+   mesaj:"Günlük tüketim, kaynak kullanımı ve iklim okuryazarlığı düzeyiniz düşük karbon ve döngüsel ekonomi ilkeleriyle yüksek oranda örtüşüyor."},
+  {min:34, aralik:"34–66 puan", ad:"Kısmi Uyum", renk:"var(--sun)", yazi:"#1b1300",
+   baslik:"Tebrikler, ama çevreye karşı daha duyarlı olmalısın.",
+   mesaj:"Temel bazı davranışlar yerleşmiş durumda ancak tüketim, enerji verimliliği ve düzenli ayrıştırmada tutarsızlıklar bulunuyor."},
+  {min:0, aralik:"0–33 puan", ad:"Düşük İklim Uyumu", renk:"var(--warn)", yazi:"light-dark(#fff,#1b0a00)",
+   baslik:"Çevre ve iklime karşı duyarsızsın, daha dikkatli olmanı rica ederiz.",
+   mesaj:"Mevcut alışkanlıklarınız yüksek emisyon ve kaynak tüketimi profili gösteriyor; ulaşım, enerji ve atık ayrıştırma adımlarıyla başlangıç yapılabilir."}
+];
+
+const $ = id => document.getElementById(id);
+const KEYS = ["a","b","c"];
+const N = SORULAR.length;
+const CEVRE = 2 * Math.PI * 52;
+let st = {ekran:"start", i:0, cev:[]};
+let tm = null;
+
+function goster() {
+  $("start").hidden = st.ekran !== "start";
+  $("quiz").hidden = st.ekran !== "quiz";
+  $("result").hidden = st.ekran !== "result";
+  if (st.ekran === "quiz") soru();
+  if (st.ekran === "result") sonuc();
+}
+
+function soru() {
+  const s = SORULAR[st.i];
+  $("sec").textContent = `Bölüm ${s.bol + 1} / ${BOLUMLER.length} · ${BOLUMLER[s.bol].ad}`;
+  $("count").textContent = `Soru ${st.i + 1} / ${N}`;
+  $("fill").style.width = (st.cev.filter(Boolean).length / N * 100) + "%";
+  $("qtext").textContent = s.q;
+  $("opts").innerHTML = KEYS.map(k =>
+    `<button class="opt${st.cev[st.i] === k ? " on" : ""}" data-k="${k}" aria-pressed="${st.cev[st.i] === k}"><span class="l">${k.toUpperCase()}</span><span class="t"></span></button>`
+  ).join("");
+  $("opts").querySelectorAll(".opt").forEach(b => b.querySelector(".t").textContent = s[b.dataset.k]);
+  $("geri").disabled = st.i === 0;
+  $("ileri").textContent = st.i === N - 1 ? "Sonucu gör" : "Sonraki →";
+  $("ileri").disabled = !st.cev[st.i];
+}
+
+function sec(k) {
+  st.cev[st.i] = k;
+  soru();
+  clearTimeout(tm);
+  if (st.i < N - 1) tm = setTimeout(() => { st.i++; soru(); $("qtext").focus({preventScroll:true}); }, 320);
+}
+
+function ileri() {
+  clearTimeout(tm);
+  if (!st.cev[st.i]) return;
+  if (st.i < N - 1) { st.i++; soru(); return; }
+  const bos = SORULAR.findIndex((_, j) => !st.cev[j]);
+  if (bos >= 0) { st.i = bos; soru(); return; }
+  st.ekran = "result";
+  goster();
+  scrollTo(0, 0);
+}
+
+function geri() {
+  clearTimeout(tm);
+  if (st.i > 0) { st.i--; soru(); }
+}
+
+// Puanlama: A=100, B=50, C=0; puan cevapların ortalamasıdır (0–100).
+function puanla(idx) {
+  let t = 0, n = 0;
+  idx.forEach(j => { const x = st.cev[j]; if (x) { n++; t += x === "a" ? 100 : x === "b" ? 50 : 0; } });
+  return n ? Math.round(t / n) : 0;
+}
+const bant = p => BANTLAR.find(b => p >= b.min);
+
+function hesap() {
+  const say = {a:0, b:0, c:0};
+  st.cev.forEach(x => { if (x === "a" || x === "b" || x === "c") say[x]++; });
+  const puan = puanla(SORULAR.map((_, j) => j));
+  const bolumler = BOLUMLER.map((bl, bi) => ({ad: bl.ad, puan: puanla(SORULAR.map((s, j) => s.bol === bi ? j : -1).filter(j => j >= 0))}));
+  return {...say, puan, bant: bant(puan), bolumler};
+}
+
+function sonuc() {
+  const r = hesap(), B = r.bant;
+  const chip = $("bant");
+  chip.textContent = `${B.ad} · ${B.aralik}`;
+  chip.style.background = B.renk;
+  chip.style.color = B.yazi;
+  $("baslik").textContent = B.baslik;
+  $("mesaj").textContent = B.mesaj;
+  $("ozet").textContent = `Seçimleriniz: ${r.a} A · ${r.b} B · ${r.c} C`;
+  const arc = $("arc");
+  arc.style.stroke = B.renk;
+  arc.style.strokeDasharray = CEVRE;
+  arc.style.strokeDashoffset = CEVRE;
+  $("dist").innerHTML = r.bolumler.map(b =>
+    `<div class="drow"><span>${b.ad}</span><div class="dtrack"><div class="dfill" style="width:0;background:${bant(b.puan).renk}" data-w="${b.puan}"></div></div><b>${b.puan}</b></div>`
+  ).join("");
+  const az = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    arc.style.strokeDashoffset = CEVRE * (1 - r.puan / 100);
+    $("dist").querySelectorAll(".dfill").forEach(d => d.style.width = d.dataset.w + "%");
+  }));
+  if (az) { $("puan").textContent = r.puan; return; }
+  const t0 = performance.now();
+  const say = t => {
+    const p = Math.min(1, (t - t0) / 1100);
+    $("puan").textContent = Math.round(r.puan * (1 - (1 - p) ** 3));
+    if (p < 1) requestAnimationFrame(say);
+  };
+  requestAnimationFrame(say);
+}
+
+$("adet").textContent = `${N} soru`;
+$("bolum").textContent = `${BOLUMLER.length} bölüm`;
+$("basla").addEventListener("click", () => { st = {ekran:"quiz", i:0, cev:[]}; goster(); scrollTo(0, 0); $("qtext").focus({preventScroll:true}); });
+$("opts").addEventListener("click", e => { const b = e.target.closest(".opt"); if (b) sec(b.dataset.k); });
+$("ileri").addEventListener("click", ileri);
+$("geri").addEventListener("click", geri);
+$("tekrar").addEventListener("click", () => { st = {ekran:"quiz", i:0, cev:[]}; $("kdurum").textContent = ""; goster(); scrollTo(0, 0); });
+$("kopya").addEventListener("click", async () => {
+  const r = hesap();
+  const metin = `İklim ve çevre duyarlılık anketi — Puanım: ${r.puan}/100 (${r.bant.ad})\n${r.bant.baslik}\n${r.bant.mesaj}`;
+  try { await navigator.clipboard.writeText(metin); $("kdurum").textContent = "Kopyalandı."; }
+  catch { $("kdurum").textContent = "Kopyalanamadı."; }
+});
+document.addEventListener("keydown", e => {
+  if (st.ekran !== "quiz" || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  const m = {a:"a", b:"b", c:"c", "1":"a", "2":"b", "3":"c"}[k];
+  if (m) { e.preventDefault(); sec(m); }
+  else if (e.key === "ArrowLeft") geri();
+  else if (e.key === "ArrowRight" && !$("ileri").disabled) ileri();
+});
+
+function baslat(d) {
+  const ok = d && ["start", "quiz", "result"].includes(d.ekran) && Array.isArray(d.cev) && d.cev.length <= N
+    && d.cev.every(x => x == null || KEYS.includes(x)) && Number.isInteger(d.i) && d.i >= 0 && d.i < N
+    && d.n === N && (d.ekran !== "result" || d.cev.filter(Boolean).length === N);
+  if (ok) st = {ekran:d.ekran, i:d.i, cev:d.cev.slice()};
+  window.claude?.hot?.snapshot?.(() => ({ekran:st.ekran, i:st.i, cev:st.cev.slice(), n:N}));
+  goster();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(baslat) : baslat(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
